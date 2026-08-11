@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: tilas-web-management
+
+  # 数据库的连接信息
+  datasource:
+    url: jdbc:mysql://localhost:3306/tilas
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: abc123ABC
+  servlet:
+    multipart:
+      max-file-size: 10MB #最大单个文件大小
+      max-request-size: 100MB #最大请求文件大小
+
+# Mybatis的相关配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+aliyun:
+  oss:
+    bucketName: java-ai-elisa
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    region: cn-beijing
